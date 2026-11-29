@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思派工业 · 每日行业快讯</title>
+<style>
+/* ─── Reset & Base ─── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: #f0f2f5; color: #1a1a2e; line-height: 1.5;
+}
+
+/* ─── Header (sticky) ─── */
+.header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #2563eb 100%);
+    color: white; padding: 28px 20px 20px; text-align: center;
+    position: sticky; top: 0; z-index: 10;
+}
+.header h1 { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.header .subtitle { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+.header .date-badge {
+    display: inline-block; margin-top: 8px; padding: 3px 12px;
+    background: rgba(255,255,255,0.15); border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+}
+
+/* ─── Container ─── */
+.container { max-width: 680px; margin: 0 auto; padding: 12px; }
+
+/* ─── Section Label ─── */
+.section-label {
+    font-size: 18px; font-weight: 800; color: #0f172a;
+    padding: 16px 16px 10px; margin-top: 12px;
+    border-bottom: 2px solid #e2e8f0;
+    letter-spacing: 0.5px;
+}
+/* 今日头条 — same as base section-label */
+/* 政策动态 — 蓝色 */
+.section-label.policy-label {
+    border-left-color: #0891b2;
+    background: linear-gradient(90deg, #ecfeff 0%, transparent 100%);
+}
+/* 技术前沿 — 紫色 */
+.section-label.tech-label {
+    border-left-color: #7c3aed;
+    background: linear-gradient(90deg, #f5f3ff 0%, transparent 100%);
+}
+/* 老K视角节标题特殊色 */
+.laok-label {
+    color: #d97706;
+    border-bottom-color: #fde68a;
+    border-left-color: #f59e0b;
+    background: linear-gradient(90deg, #fffbeb 0%, transparent 100%);
+}
+
+/* ─── Headline items — 今日头条独立卡片 ─── */
+.headline-item {
+    background: white; border-radius: 10px; padding: 14px 16px;
+    margin: 10px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border-left: 3px solid #dc2626;
+}
+.headline-item .card-body { font-size: 16px; }
+.headline-item .card-body strong { color: #991b1b; }
+
+/* ─── Policy / Tech cards ─── */
+.policy-card { border-left-color: #0891b2; }
+.tech-card { border-left-color: #7c3aed; }
+
+/* ─── News Card (compact) ─── */
+.news-card {
+    background: white; border-radius: 8px; padding: 10px 14px;
+    margin: 6px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: box-shadow 0.15s;
+    border-left: 3px solid #2563eb;
+}
+.news-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+.card-body {
+    font-size: 16px; color: #334155; line-height: 1.8;
+}
+.card-body strong { color: #0f172a; }
+
+.card-link {
+    display: inline-block; margin-top: 6px; font-size: 11px;
+    color: #2563eb; text-decoration: none; font-weight: 500;
+}
+.card-link:hover { text-decoration: underline; }
+
+/* ─── Text Block (摘要, 提示) ─── */
+.text-block {
+    font-size: 16px; color: #475569; line-height: 1.8;
+    padding: 8px 14px; margin: 4px 0 6px;
+    background: #f8fafc; border-radius: 6px;
+    border-left: 3px solid #f59e0b;
+}
+.text-block a { color: #2563eb; text-decoration: none; }
+.text-block a:hover { text-decoration: underline; }
+
+/* ─── Source link (📎) ─── */
+.source-link {
+    font-size: 11px; color: #94a3b8; padding: 2px 14px;
+    margin: 0 0 6px; word-break: break-all;
+}
+.source-link a { color: #64748b; text-decoration: none; }
+.source-link a:hover { color: #2563eb; }
+
+/* ─── 老K视角块 ─── */
+.laok-block {
+    font-size: 16px; color: #92400e; line-height: 1.8;
+    padding: 12px 16px; margin: 6px 0;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-radius: 8px; border-left: 4px solid #f59e0b;
+    font-weight: 500;
+}
+
+/* ─── CTA Block ─── */
+.cta-block {
+    text-align: center; margin: 12px 0; padding: 12px 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 10px; border: 1px solid #bfdbfe;
+}
+.cta-link {
+    font-size: 14px; margin: 4px 0;
+}
+.cta-link a {
+    color: #2563eb; text-decoration: none; font-weight: 600;
+}
+.cta-link a:hover { text-decoration: underline; }
+
+/* ─── Navigation ─── */
+.nav-links {
+    display: flex; justify-content: space-between; margin: 16px 0;
+}
+.nav-links a {
+    padding: 8px 14px; background: white; border-radius: 8px;
+    text-decoration: none; color: #2563eb; font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: background 0.15s;
+}
+.nav-links a:hover { background: #eff6ff; }
+
+/* ─── CTA Banner ─── */
+.cta-box {
+    text-align: center; margin: 16px 0; padding: 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 10px; border: 1px solid #bfdbfe;
+}
+.cta-box p { font-size: 15px; color: #475569; margin-bottom: 10px; }
+.cta-box .btn {
+    display: inline-block; padding: 10px 24px; background: #2563eb;
+    color: white; border-radius: 8px; text-decoration: none;
+    font-size: 16px; font-weight: 600; transition: background 0.15s;
+}
+.cta-box .btn:hover { background: #1d4ed8; }
+
+/* ─── Footer ─── */
+.footer {
+    text-align: center; padding: 20px 14px; color: #94a3b8; font-size: 11px;
+    border-top: 1px solid #e2e8f0; margin-top: 12px;
+}
+.footer a { color: #2563eb; text-decoration: none; }
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+    .container { padding: 8px; }
+    .news-card { padding: 8px 10px; }
+    .section-label { font-size: 15px; padding: 12px 10px 6px; }
+    .card-body { font-size: 15px; }
+    .laok-block { font-size: 15px; padding: 10px 12px; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>📰 每日行业快讯</h1>
+    <div class="subtitle">思派精益智能工厂领航员</div>
+    <div class="date-badge">2026年11月30日</div>
+</div>
+<div class="container">
+<div class="news-card"><p class="card-body">2026年11月30日 | 思派精益智能工厂领航员</p></div>
+<div class="section-label">🔥 今日头条</div>
+<div class="news-card"><p class="card-body">1. <strong>三部门印发《新一代通信网建设实施方案》，6G试点名单先行、制造场景被推到前排</strong></p><p class="card-body">工信部、国家网信办、国家发改委联合印发《新一代通信网建设实施方案》（工信部联通信〔2026〕267号），明确到2030年建成覆盖完善、性能领先的新一代通信网。工信部同步复函同意北京等8个省（市）开展6G创新发展部省协同试点，任务设计强调错位互补，工业制造、具身智能被列为重点潜在场景。对机加工与汽配工厂而言，厂区网络升级和5G/6G工业场景改造将进入政策推动期。</p></div>
+<div class="news-card"><p class="card-body">2. <strong>1—10月规模以上工业企业利润同比增长16.0%，制造业利润增长17.5%</strong></p><p class="card-body">国家统计局数据显示，1—10月份全国规模以上工业企业利润同比增长16.0%，较1—9月份加快0.5个百分点，继续保持两位数增长。其中制造业利润增长17.5%，采矿业增长38.8%，电力热力燃气及水生产和供应业下降14.8%。制造业利润回暖对下游设备投资和产线改造意愿形成支撑。</p></div>
+<div class="news-card"><p class="card-body">3. <strong>通智数控系统产业化落地：25台DTC600钻攻机批量交付客户当日即投产</strong></p><p class="card-body">通用技术机床研究院国创中心（筹）团队协同沈阳机床（东莞）智能装备有限公司，完成25台搭载通智数控系统的DTC600钻攻机交付任务。设备交付客户当日即完成调试并顺利投产，体现国产数控系统在批量交付与现场调试环节的成熟度提升。对正在评估国产数控替代的机加工厂具有直接参考价值。</p></div>
+<div class="section-label policy-label">📌 政策动态</div>
+<div class="news-card"><p class="card-body">1、三部门关于印发《新一代通信网建设实施方案》的通知</p><p class="card-body">工业和信息化部、国家网信办、国家发展改革委联合印发《新一代通信网建设实施方案》，发文字号工信部联通信〔2026〕267号，成文日期2026年11月17日、11月26日发布。方案明确到2030年建成覆盖完善、性能领先的新一代通信网。方案落地将带动工厂网络基础设施与工业互联网接入条件升级。</p></div>
+<div class="news-card"><p class="card-body">2、大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开</p><p class="card-body">工业和信息化部副部长熊继军出席推进会并讲话，会议总结交流信息技术赋能先进制造业的经验做法，研究部署下一阶段重点工作。会议明确要把学习贯彻全国先进制造业大会精神作为部系统当前和今后一个时期的重大政治任务。信息技术与先进制造业融合的政策导向进一步明确，工厂数字化改造方向获得部级层面背书。</p></div>
+<div class="news-card"><p class="card-body">3、第十五届全国减轻企业负担政策宣传周正式启动</p><p class="card-body">工业和信息化部党组成员、副部长辛国斌出席会议并讲话，会议指出今年以来减税降费政策红利持续释放，金融支持实体经济力度不断加大。会议同时强调常态化解决企业账款拖欠问题、营造公平有序的市场竞争环境。对中小机加工、汽配供应商而言，账款清欠与减负政策是现金流层面的直接利好。</p></div>
+<div class="section-label tech-label">🚀 技术前沿</div>
+<div class="news-card"><p class="card-body">1、工业AI落地关隘何在？烽台科技打通数据到智能关键链路</p><p class="card-body">烽台科技副总裁吴海民与工控网对话，梳理其从工业互联网基础能力建设到“工业数据+AI”的业务重心升级路径，覆盖时序数据治理、工业数据仿真训练、数据安全治理和行业垂类模型。公司致力于构筑虚实结合的工业物理AI基座，指向产线数据可读、可调用这一工业AI落地核心问题。对计划上工业AI但卡在数据治理环节的工厂具有方法论参考。</p></div>
+<div class="news-card"><p class="card-body">2、AI机器人与工业自动化如何重塑2026年制造业？</p><p class="card-body">文章指出机器视觉、智能控制、自主移动机器人、数字孪生和预测性维护等技术逐步成熟，工业机器人正从执行预设重复操作转向具备环境感知、动态识别、任务调整和辅助决策能力。应用范围覆盖汽车制造、电子装配、半导体生产和精密加工。企业通过整合智能设备、工业软件与生产数据，可提升产线柔性与效率。</p></div>
+<div class="news-card"><p class="card-body">3、人形机器人与具身智能训练场高质量发展倡议正式发布</p><p class="card-body">《人形机器人与具身智能训练场高质量发展倡议》由国家工业信息安全发展研究中心、开放原子开源基金会联合发起，目前已有13家训练场建设单位参与。倡议围绕建设布局、数据质量、供需对接、标准规范、安全底线、开放共享、运营体系、质量内控等8个方面提出系统性举措。训练场数据规范与标准建设推进，将影响后续具身智能在工业场景的数据采集与复用方式。</p></div>
+<div class="section-label">🏭 标杆案例</div>
+<div class="news-card"><p class="card-body">1、通智数控钻攻机批量交付：25台设备交付当日完成调试并投产</p></div>
+<div class="news-card"><p class="card-body">通用技术机床研究院国创中心（筹）团队协同沈阳机床（东莞）智能装备有限公司，完成25台搭载通智数控系统的DTC600钻攻机交付任务。团队在严守质量底线前提下全速推进生产进度，设备交付客户当日即完成调试并顺利投产。该案例展示了国产数控系统从研发到批量装机、现场调试投产的完整闭环。</p></div>
+<div class="news-card"><p class="card-body">2、汉机精密通过IATF16949质量管理体系现场审核，覆盖螺杆压缩机设计制造全过程</p></div>
+<div class="news-card"><p class="card-body">IATF16949质量管理体系审核专家组对陕西汉机精密机械股份有限公司开展现场审核，范围涵盖螺杆压缩机的设计与制造全过程。专家组通过查阅资料、现场核查、座谈沟通等方式，全面检查内部审核、设计开发、生产管控、采购管理、质量考核、客户反馈等关键环节。审核组充分肯定其体系运行情况，并提出质量管理提升建议。对汽配供应链企业准备体系审核具有参照意义。</p></div>
+<div class="news-card"><p class="card-body">3、北一机床超重型数控机床项目获北京市科学技术进步奖一等奖</p></div>
+<div class="news-card"><p class="card-body">2025年度北京市科学技术奖揭晓，北一机床作为主要参研及应用单位，凭借“大型复杂曲面高性能制造装备成套关键技术与应用”荣获科学技术进步奖一等奖。项目聚焦国产大型复杂型面零件加工需求，以超重型数控机床研制为核心目标。该成果反映国产重型机床在复杂曲面加工装备上的成套能力进展。</p></div>
+<div class="section-label laok-label">👨‍🏫 老K视角</div>
+<div class="news-card"><p class="card-body">- <strong>政策面看通信网，不看汽车</strong>：今天工信部最实的一条是《新一代通信网建设实施方案》加6G部省协同试点，工业制造被明确列为潜在场景。对工厂的意义不在“6G”这个词，而在于厂区网络、设备联网、数据回传的基建标准会往上抬一档。如果你近两年有计划上MES或设备数据采集，网络层方案建议留出升级余量，别按最低配一次性锁死。</p></div>
+<div class="news-card"><p class="card-body">- <strong>利润数据是扩产信号，不是涨价信号</strong>：1—10月制造业利润增长17.5%，这个数字对设备厂是订单信心，对加工厂是“同行可能开始买设备了”。但要注意采矿业38.8%、电力热力下降14.8%的结构分化，说明回暖集中在制造端。真正该做的是核对自己的OEE和交期数据，利润回暖期客户对交付的要求只会更硬。</p></div>
+<div class="news-card"><p class="card-body">- <strong>国产数控的看点从“能不能用”转向“交付即投产”</strong>：通智数控25台钻攻机交付当日完成调试投产，这个细节比任何参数都值钱。批量交付+现场快速调试，意味着国产系统在服务响应和工艺适配上的短板在补。中小机加工厂评估替代方案时，可以把“交付到投产的周期”作为硬指标去问供应商，而不是只比价格。</p></div>
+<div class="news-card"><p class="card-body">- <strong>工业AI的瓶颈被说透了：数据治理</strong>：烽台科技那条对话点出的时序数据治理、仿真训练、数据安全，正是多数工厂上AI质检或预测性维护时卡住的地方。提醒一句：在买任何工业AI软件之前，先确认你的设备数据能不能被稳定采集、时间戳是否对齐、历史数据留存够不够训练用。数据底子不牢，AI项目大概率变成一次性演示。</p></div>
+<div class="news-card"><p class="card-body">- <strong>提醒</strong>：今天素材里人形机器人、具身智能、车企跨界的内容不少，但和机加工/汽配工厂的当期经营关系有限，训练场倡议属于标准建设早期，短期不构成采购或改造依据。真正能落到你车间里的，还是数控系统、质量体系和网络基建这三件事。</p></div>
+<div class="news-card"><p class="card-body">2026年11月30日</p></div>
+    <div class="cta-box">
+        <p>🏭 您的工厂每年隐性浪费可能高达百万？免费体检 3 分钟出报告</p>
+        <a class="btn" href="https://sptechsz.com/reports/report_query.html">👉 免费工厂体检</a>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">← 返回列表</a>
+        <a href="2026-11-27.html">下期 →</a>
+    </div>
+    <div class="footer">
+        <p>思派工业技术（深圳）有限公司</p>
+        <p>📱 关注公众号「思派工业——精益智能工厂领航员」</p>
+    </div>
+</div>
+</body>
+</html>
