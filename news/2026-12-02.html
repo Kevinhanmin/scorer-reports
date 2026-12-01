@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思派工业 · 每日行业快讯</title>
+<style>
+/* ─── Reset & Base ─── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: #f0f2f5; color: #1a1a2e; line-height: 1.5;
+}
+
+/* ─── Header (sticky) ─── */
+.header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #2563eb 100%);
+    color: white; padding: 28px 20px 20px; text-align: center;
+    position: sticky; top: 0; z-index: 10;
+}
+.header h1 { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.header .subtitle { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+.header .date-badge {
+    display: inline-block; margin-top: 8px; padding: 3px 12px;
+    background: rgba(255,255,255,0.15); border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+}
+
+/* ─── Container ─── */
+.container { max-width: 680px; margin: 0 auto; padding: 12px; }
+
+/* ─── Section Label ─── */
+.section-label {
+    font-size: 18px; font-weight: 800; color: #0f172a;
+    padding: 16px 16px 10px; margin-top: 12px;
+    border-bottom: 2px solid #e2e8f0;
+    letter-spacing: 0.5px;
+}
+/* 今日头条 — same as base section-label */
+/* 政策动态 — 蓝色 */
+.section-label.policy-label {
+    border-left-color: #0891b2;
+    background: linear-gradient(90deg, #ecfeff 0%, transparent 100%);
+}
+/* 技术前沿 — 紫色 */
+.section-label.tech-label {
+    border-left-color: #7c3aed;
+    background: linear-gradient(90deg, #f5f3ff 0%, transparent 100%);
+}
+/* 老K视角节标题特殊色 */
+.laok-label {
+    color: #d97706;
+    border-bottom-color: #fde68a;
+    border-left-color: #f59e0b;
+    background: linear-gradient(90deg, #fffbeb 0%, transparent 100%);
+}
+
+/* ─── Headline items — 今日头条独立卡片 ─── */
+.headline-item {
+    background: white; border-radius: 10px; padding: 14px 16px;
+    margin: 10px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border-left: 3px solid #dc2626;
+}
+.headline-item .card-body { font-size: 16px; }
+.headline-item .card-body strong { color: #991b1b; }
+
+/* ─── Policy / Tech cards ─── */
+.policy-card { border-left-color: #0891b2; }
+.tech-card { border-left-color: #7c3aed; }
+
+/* ─── News Card (compact) ─── */
+.news-card {
+    background: white; border-radius: 8px; padding: 10px 14px;
+    margin: 6px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: box-shadow 0.15s;
+    border-left: 3px solid #2563eb;
+}
+.news-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+.card-body {
+    font-size: 16px; color: #334155; line-height: 1.8;
+}
+.card-body strong { color: #0f172a; }
+
+.card-link {
+    display: inline-block; margin-top: 6px; font-size: 11px;
+    color: #2563eb; text-decoration: none; font-weight: 500;
+}
+.card-link:hover { text-decoration: underline; }
+
+/* ─── Text Block (摘要, 提示) ─── */
+.text-block {
+    font-size: 16px; color: #475569; line-height: 1.8;
+    padding: 8px 14px; margin: 4px 0 6px;
+    background: #f8fafc; border-radius: 6px;
+    border-left: 3px solid #f59e0b;
+}
+.text-block a { color: #2563eb; text-decoration: none; }
+.text-block a:hover { text-decoration: underline; }
+
+/* ─── Source link (📎) ─── */
+.source-link {
+    font-size: 11px; color: #94a3b8; padding: 2px 14px;
+    margin: 0 0 6px; word-break: break-all;
+}
+.source-link a { color: #64748b; text-decoration: none; }
+.source-link a:hover { color: #2563eb; }
+
+/* ─── 老K视角块 ─── */
+.laok-block {
+    font-size: 16px; color: #92400e; line-height: 1.8;
+    padding: 12px 16px; margin: 6px 0;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-radius: 8px; border-left: 4px solid #f59e0b;
+    font-weight: 500;
+}
+
+/* ─── CTA Block ─── */
+.cta-block {
+    text-align: center; margin: 12px 0; padding: 12px 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 10px; border: 1px solid #bfdbfe;
+}
+.cta-link {
+    font-size: 14px; margin: 4px 0;
+}
+.cta-link a {
+    color: #2563eb; text-decoration: none; font-weight: 600;
+}
+.cta-link a:hover { text-decoration: underline; }
+
+/* ─── Navigation ─── */
+.nav-links {
+    display: flex; justify-content: space-between; margin: 16px 0;
+}
+.nav-links a {
+    padding: 8px 14px; background: white; border-radius: 8px;
+    text-decoration: none; color: #2563eb; font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: background 0.15s;
+}
+.nav-links a:hover { background: #eff6ff; }
+
+/* ─── CTA Banner ─── */
+.cta-box {
+    text-align: center; margin: 16px 0; padding: 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 10px; border: 1px solid #bfdbfe;
+}
+.cta-box p { font-size: 15px; color: #475569; margin-bottom: 10px; }
+.cta-box .btn {
+    display: inline-block; padding: 10px 24px; background: #2563eb;
+    color: white; border-radius: 8px; text-decoration: none;
+    font-size: 16px; font-weight: 600; transition: background 0.15s;
+}
+.cta-box .btn:hover { background: #1d4ed8; }
+
+/* ─── Footer ─── */
+.footer {
+    text-align: center; padding: 20px 14px; color: #94a3b8; font-size: 11px;
+    border-top: 1px solid #e2e8f0; margin-top: 12px;
+}
+.footer a { color: #2563eb; text-decoration: none; }
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+    .container { padding: 8px; }
+    .news-card { padding: 8px 10px; }
+    .section-label { font-size: 15px; padding: 12px 10px 6px; }
+    .card-body { font-size: 15px; }
+    .laok-block { font-size: 15px; padding: 10px 12px; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>📰 每日行业快讯</h1>
+    <div class="subtitle">思派精益智能工厂领航员</div>
+    <div class="date-badge">2026年12月02日</div>
+</div>
+<div class="container">
+<div class="news-card"><p class="card-body">2026年12月02日 | 思派精益智能工厂领航员</p></div>
+<div class="section-label">🔥 今日头条</div>
+<div class="news-card"><p class="card-body">1. <strong>工信部等六部门公布第二批领航级智能工厂名单，34家入选，全国累计49家</strong></p><p class="card-body">工业和信息化部等六部门在2026世界智能制造大会上公布第二批领航级智能工厂培育名单，34家工厂入选，加上2025年首批15家，全国领航级智能工厂已达49家。作为智能工厂梯度培育体系的最高层级，这批工厂被寄予验证前沿技术路径、探索未来制造模式的厚望。</p></div>
+<div class="news-card"><p class="card-body">2. <strong>工信部发布2026年第30号公告，5项人形机器人行业标准正式实施</strong></p><p class="card-body">工业和信息化部发布2026年第30号公告，批准274项行业标准，其中由人形机器人与具身智能标准化技术委员会归口的5项人形机器人领域行业标准正式发布实施，均自发布之日起生效。其中《人形机器人训练场构建技术规范》明确了训练场的构建原则、功能分区、空间布局与设备设施要求。</p></div>
+<div class="news-card"><p class="card-body">3. <strong>三部门印发《新一代通信网建设实施方案》</strong></p><p class="card-body">工业和信息化部、国家网信办、国家发展改革委联合印发《新一代通信网建设实施方案》，文号为工信部联通信〔2026〕267号，成文日期2026年11月17日。方案面向通信发展、信息通信管理与网络安全等领域部署新一代通信网建设重点任务。</p></div>
+<div class="section-label policy-label">📌 政策动态</div>
+<div class="news-card"><p class="card-body">1、三部门关于印发《新一代通信网建设实施方案》的通知</p><p class="card-body">工业和信息化部、国家网信办、国家发展改革委联合印发《新一代通信网建设实施方案》，发文字号工信部联通信〔2026〕267号，成文日期2026年11月17日，11月26日发布。方案由信息通信发展司归口，覆盖通信发展、信息通信管理、网络安全管理与无线电管理等领域。</p></div>
+<div class="news-card"><p class="card-body">2、工信部发布2026年第30号公告，5项人形机器人行业标准落地</p><p class="card-body">工业和信息化部发布2026年第30号公告，批准《人工智能关键基础技术具身智能数据生成系统技术要求》等274项行业标准。其中人形机器人与具身智能标准化技术委员会归口的5项人形机器人领域行业标准正式发布实施，均自发布之日起生效，标志人形机器人步入公共规则时代。</p></div>
+<div class="news-card"><p class="card-body">3、大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开</p><p class="card-body">工业和信息化部在杭州召开大力发展信息技术产业、增强先进制造业发展动力推进会，副部长熊继军出席并讲话。会议总结交流信息技术赋能先进制造业的经验做法，研究部署下一阶段重点工作，要求落实全国先进制造业大会部署要求。</p></div>
+<div class="section-label tech-label">🚀 技术前沿</div>
+<div class="news-card"><p class="card-body">1、亿脑万象工业大模型发布，让物理AI走进车间</p><p class="card-body">亿脑万象工业大模型在联合国全球首发，定位让物理AI走进车间，使大模型开始理解材料、结构与工艺。该模型面向制造现场，试图把大模型能力从办公与消费场景延伸到产线的工艺理解环节。</p></div>
+<div class="news-card"><p class="card-body">2、烽台科技打通工业AI落地链路，构筑工业物理AI基座</p><p class="card-body">烽台科技从工业互联网基础能力建设起步，业务重心升级至工业数据+AI，走过时序数据治理、工业数据仿真训练、数据安全治理和行业垂类模型的完整演进之路。公司副总裁吴海民表示，正致力于构筑虚实结合的工业物理AI基座，打通从数据到智能的关键链路。</p></div>
+<div class="news-card"><p class="card-body">3、畅尔新一代榫槽高速数控立式拉床通过验收</p><p class="card-body">浙江畅尔智能装备自主研发的新一代榫槽高速数控立式拉床顺利通过验收，突破多项核心技术与工艺瓶颈。该产品可满足燃气轮机等大型轮盘榫槽的精密拉削加工，解决轮盘材料难加工、精度要求高等共性难题，现场连续运行与加工精度测试各项指标均达验收标准。</p></div>
+<div class="section-label">🏭 标杆案例</div>
+<div class="news-card"><p class="card-body">1、49家塔尖工厂标杆引领，解密领航级智能工厂的智造亮色</p></div>
+<div class="news-card"><p class="card-body">工信部等六部门公布第二批领航级智能工厂培育名单34家，全国领航级智能工厂累计达49家。报道披露车间细节：滴丸以每秒1260滴速度成型，效率达传统设备25倍；插单排产计划从4小时人工测算压缩到15分钟自动生成；电解槽AI调控策略无需人工确认直接写入槽控系统。</p></div>
+<div class="section-label laok-label">👨‍🏫 老K视角</div>
+<div class="news-card"><p class="card-body">- <strong>领航级智能工厂扩到49家，这是政策风向标也是订单风向标。</strong> 第二批34家入选，说明梯度培育在加速，但真正值得盯的是名单里的行业分布——电气装备、电解铝、中药、新能源汽车都有。如果你的客户或同行在里面，他们的产线改造标准很快会变成行业采购门槛，配套件精度和交付节拍要求会跟着往上走。</p></div>
+<div class="news-card"><p class="card-body">- <strong>人形机器人5项标准落地，短期跟你关系不大，中期要留意。</strong> 训练场构建、数据生成这些标准先解决的是行业公共规则问题，不是机加工订单。但标准体系一旦成型，人形机器人零部件的加工需求会从样件走向小批量，精密减速器、结构件的公差和一致性要求会向汽配看齐，提前关注不吃亏。</p></div>
+<div class="news-card"><p class="card-body">- <strong>工业AI的落地路径越来越清楚：先治数据，再谈模型。</strong> 烽台科技这条路——时序数据治理、仿真训练、数据安全、垂类模型——是典型的重活慢活。工厂老板别被“大模型进车间”的口号带偏，产线数据采集不全、设备协议不通，模型再强也落不了地，先把自己的数据底座盘清楚。</p></div>
+<div class="news-card"><p class="card-body">- <strong>畅尔榫槽拉床验收是个信号：高端数控装备的国产替代在往深水区走。</strong> 燃气轮机轮盘榫槽这类难加工件，过去依赖进口设备，现在国产拉床能过验收，说明在精密拉削这个细分环节国内装备在补位。做这类难加工件外协的厂，设备选型时多一个国产选项，交期和售后响应会比进口设备灵活。</p></div>
+<div class="news-card"><p class="card-body">- <strong>提醒一句：</strong> 今天工信部几条政策里，《新一代通信网建设实施方案》和减负宣传周跟机加工厂直接关系有限，别把精力花在解读上；真正要跟的是领航级智能工厂名单和行业标准发布节奏，这两样才影响你的客户要求和验收口径。</p></div>
+<div class="news-card"><p class="card-body">2026年12月02日</p></div>
+    <div class="cta-box">
+        <p>🏭 您的工厂每年隐性浪费可能高达百万？免费体检 3 分钟出报告</p>
+        <a class="btn" href="https://sptechsz.com/reports/report_query.html">👉 免费工厂体检</a>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">← 返回列表</a>
+        <a href="2026-12-01.html">下期 →</a>
+    </div>
+    <div class="footer">
+        <p>思派工业技术（深圳）有限公司</p>
+        <p>📱 关注公众号「思派工业——精益智能工厂领航员」</p>
+    </div>
+</div>
+</body>
+</html>
