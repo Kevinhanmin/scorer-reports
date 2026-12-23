@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思派工业 · 每日行业快讯</title>
+<style>
+/* ─── Reset & Base ─── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: #f0f2f5; color: #1a1a2e; line-height: 1.5;
+}
+
+/* ─── Header (sticky) ─── */
+.header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #2563eb 100%);
+    color: white; padding: 28px 20px 20px; text-align: center;
+    position: sticky; top: 0; z-index: 10;
+}
+.header h1 { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.header .subtitle { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+.header .date-badge {
+    display: inline-block; margin-top: 8px; padding: 3px 12px;
+    background: rgba(255,255,255,0.15); border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+}
+
+/* ─── Container ─── */
+.container { max-width: 680px; margin: 0 auto; padding: 12px; }
+
+/* ─── Section Label ─── */
+.section-label {
+    font-size: 18px; font-weight: 800; color: #0f172a;
+    padding: 16px 16px 10px; margin-top: 12px;
+    border-bottom: 2px solid #e2e8f0;
+    letter-spacing: 0.5px;
+}
+/* 今日头条 — same as base section-label */
+/* 政策动态 — 蓝色 */
+.section-label.policy-label {
+    border-left-color: #0891b2;
+    background: linear-gradient(90deg, #ecfeff 0%, transparent 100%);
+}
+/* 技术前沿 — 紫色 */
+.section-label.tech-label {
+    border-left-color: #7c3aed;
+    background: linear-gradient(90deg, #f5f3ff 0%, transparent 100%);
+}
+/* 老K视角节标题特殊色 */
+.laok-label {
+    color: #d97706;
+    border-bottom-color: #fde68a;
+    border-left-color: #f59e0b;
+    background: linear-gradient(90deg, #fffbeb 0%, transparent 100%);
+}
+
+/* ─── Headline items — 今日头条独立卡片 ─── */
+.headline-item {
+    background: white; border-radius: 10px; padding: 14px 16px;
+    margin: 10px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border-left: 3px solid #dc2626;
+}
+.headline-item .card-body { font-size: 16px; }
+.headline-item .card-body strong { color: #991b1b; }
+
+/* ─── Policy / Tech cards ─── */
+.policy-card { border-left-color: #0891b2; }
+.tech-card { border-left-color: #7c3aed; }
+
+/* ─── News Card (compact) ─── */
+.news-card {
+    background: white; border-radius: 8px; padding: 10px 14px;
+    margin: 6px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: box-shadow 0.15s;
+    border-left: 3px solid #2563eb;
+}
+.news-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+.card-body {
+    font-size: 16px; color: #334155; line-height: 1.8;
+}
+.card-body strong { color: #0f172a; }
+
+.card-link {
+    display: inline-block; margin-top: 6px; font-size: 11px;
+    color: #2563eb; text-decoration: none; font-weight: 500;
+}
+.card-link:hover { text-decoration: underline; }
+
+/* ─── Text Block (摘要, 提示) ─── */
+.text-block {
+    font-size: 16px; color: #475569; line-height: 1.8;
+    padding: 8px 14px; margin: 4px 0 6px;
+    background: #f8fafc; border-radius: 6px;
+    border-left: 3px solid #f59e0b;
+}
+.text-block a { color: #2563eb; text-decoration: none; }
+.text-block a:hover { text-decoration: underline; }
+
+/* ─── Source link (📎) ─── */
+.source-link {
+    font-size: 11px; color: #94a3b8; padding: 2px 14px;
+    margin: 0 0 6px; word-break: break-all;
+}
+.source-link a { color: #64748b; text-decoration: none; }
+.source-link a:hover { color: #2563eb; }
+
+/* ─── 老K视角块 ─── */
+.laok-block {
+    font-size: 16px; color: #92400e; line-height: 1.8;
+    padding: 12px 16px; margin: 6px 0;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-radius: 8px; border-left: 4px solid #f59e0b;
+    font-weight: 500;
+}
+
+/* ─── CTA Block ─── */
+.cta-block {
+    text-align: center; margin: 12px 0; padding: 12px 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 10px; border: 1px solid #bfdbfe;
+}
+.cta-link {
+    font-size: 14px; margin: 4px 0;
+}
+.cta-link a {
+    color: #2563eb; text-decoration: none; font-weight: 600;
+}
+.cta-link a:hover { text-decoration: underline; }
+
+/* ─── Navigation ─── */
+.nav-links {
+    display: flex; justify-content: space-between; margin: 16px 0;
+}
+.nav-links a {
+    padding: 8px 14px; background: white; border-radius: 8px;
+    text-decoration: none; color: #2563eb; font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: background 0.15s;
+}
+.nav-links a:hover { background: #eff6ff; }
+
+/* ─── CTA Banner ─── */
+.cta-box {
+    text-align: center; margin: 16px 0; padding: 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 10px; border: 1px solid #bfdbfe;
+}
+.cta-box p { font-size: 15px; color: #475569; margin-bottom: 10px; }
+.cta-box .btn {
+    display: inline-block; padding: 10px 24px; background: #2563eb;
+    color: white; border-radius: 8px; text-decoration: none;
+    font-size: 16px; font-weight: 600; transition: background 0.15s;
+}
+.cta-box .btn:hover { background: #1d4ed8; }
+
+/* ─── Footer ─── */
+.footer {
+    text-align: center; padding: 20px 14px; color: #94a3b8; font-size: 11px;
+    border-top: 1px solid #e2e8f0; margin-top: 12px;
+}
+.footer a { color: #2563eb; text-decoration: none; }
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+    .container { padding: 8px; }
+    .news-card { padding: 8px 10px; }
+    .section-label { font-size: 15px; padding: 12px 10px 6px; }
+    .card-body { font-size: 15px; }
+    .laok-block { font-size: 15px; padding: 10px 12px; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>📰 每日行业快讯</h1>
+    <div class="subtitle">思派精益智能工厂领航员</div>
+    <div class="date-badge">2026年12月24日</div>
+</div>
+<div class="container">
+<div class="news-card"><p class="card-body">2026年12月24日 | 思派精益智能工厂领航员</p></div>
+<div class="section-label">🔥 今日头条</div>
+<div class="news-card"><p class="card-body">1. <strong>工信部公示首批104家国家级零碳工厂，电子电器行业21家上榜</strong></p><p class="card-body">工信部节能与综合利用司公示首批国家级零碳工厂建设名单，共104家工厂入选，另有8家零碳算力设施。覆盖机械、电子电器、汽车、光伏、石化化工、锂电池、纺织、建材等重点工业行业，其中电子电器行业21家。公示期为2026年12月21日至27日。</p></div>
+<div class="news-card"><p class="card-body">2. <strong>6G工业场景技术试验在武汉启动，依托TCL空调工厂验证产线无线化</strong></p><p class="card-body">中国移动依托武汉TCL空调工厂启动6G工业场景技术试验，在不改变现有生产网络和运行体系的前提下，围绕工业控制、智能物流、数字孪生等方向开展验证。试验现场机械臂和机器人摆脱有线连接，为6G在真实工业环境中的应用提供实践条件。</p></div>
+<div class="news-card"><p class="card-body">3. <strong>菲仕技术向济南二机床交付12.5米超大型机床回转台直驱系统</strong></p><p class="card-body">菲仕技术向济南二机床交付12.5米超大型车铣复合机床回转台直驱系统，核心是一台直径5米、额定扭矩650千牛·米的直驱力矩电机，可承载300吨级回转工作台。该系统由1套CNC系统、2台伺服驱动器和1台直驱力矩电机组成，用于大型机床回转台驱动。</p></div>
+<div class="section-label policy-label">📌 政策动态</div>
+<div class="news-card"><p class="card-body">1、工信部印发《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》</p><p class="card-body">工信部发布工信部原〔2026〕262号通知，印发《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》，进一步规范稀土领域行政处罚裁量权。通知要求各省、自治区、直辖市及新疆生产建设兵团工业和信息化主管部门及有关单位贯彻落实。</p></div>
+<div class="section-label tech-label">🚀 技术前沿</div>
+<div class="news-card"><p class="card-body">1、物原科技发布TensorAxiom，推动工业仿真迈入通用物理基础模型时代</p><p class="card-body">物原科技发布TensorAxiom工业仿真基础模型，探索物理AI全新的Scaling方向。该模型在12个领域的30项仿真任务中达到工业级精度，面向工业仿真场景提供通用物理基础能力。</p></div>
+<div class="news-card"><p class="card-body">2、优必选与西门子打通人形机器人“边走边算”闭环联合仿真</p><p class="card-body">优必选首次打通自研Thinker-Sim平台与西门子Simcenter的多刚体分析与有限元刚柔耦合分析，实现实时运动控制与结构载荷分析的多领域联合仿真。将在Thinker-Sim中训练好的行走策略接入Simcenter 3D Motion，再让腿部变形回到控制回路，形成闭环。</p></div>
+<div class="news-card"><p class="card-body">3、机器人新品密集发布：人形仍是主线，工业与服务机器人同步推进</p><p class="card-body">2026年底机器人行业迎来新品发布热潮，覆盖人形机器人、四足机器人以及工业机器人、服务机器人、商用机器人等多个方向。12月22日自变量机器人发布轮式双臂通用服务机器人“椰仔”，面向酒店、康养、文旅及服务式公寓场景，首次搭载其具身基础模型WALL-B。</p></div>
+<div class="section-label">🏭 标杆案例</div>
+<div class="news-card"><p class="card-body">1、具身机器人量产补“制造体系”课：从Demo到万台难在可靠性和一致性</p></div>
+<div class="news-card"><p class="card-body">在2026地平线技术生态大会上，业内人士指出不少机器人企业交出的模组、关节要么无法量产，要么过不了质检。从样机走向规模交付，中间还隔着一套成熟的制造体系，2026年开始进入批量交付阶段，可靠性和一致性成为核心挑战。</p></div>
+<div class="section-label laok-label">👨‍🏫 老K视角</div>
+<div class="news-card"><p class="card-body"><strong>零碳工厂名单值得盯紧。</strong> 首批104家国家级零碳工厂公示，电子电器21家、机械和汽车也在列。这不是荣誉牌匾，后续大概率关联能耗指标、绿电交易和客户审核。做汽配和机加工的老板，先对照自家电耗和碳排台账，看离零碳工厂的门槛差多少。</p></div>
+<div class="news-card"><p class="card-body"><strong>6G进车间比想象中快。</strong> 中国移动直接在TCL空调工厂做6G工业场景试验，机械臂和机器人摆脱有线连接。对产线改造来说，无线化能省掉大量拖链和布线成本，但前提是时延和可靠性过关。现在还是试验阶段，但值得让设备主管持续跟踪，别等同行用上了才反应。</p></div>
+<div class="news-card"><p class="card-body"><strong>大型机床直驱系统国产化在推进。</strong> 菲仕技术交付12.5米车铣复合机床回转台直驱系统，5米直径、650千牛·米扭矩、承载300吨级工作台。这类超大型直驱系统过去依赖进口，国产交付意味着大型机床核心传动部件的采购周期和成本有下降空间，做大型件加工的厂可以关注后续装机反馈。</p></div>
+<div class="news-card"><p class="card-body"><strong>机器人量产卡在制造体系，不是算法。</strong> 行业里已经有人点破：模组和关节要么无法量产，要么过不了质检。从Demo到万台，难的是可靠性和一致性。这对机加工厂其实是机会——机器人关节、结构件的精密加工订单会往有质量体系的工厂集中，但前提是你能过得了对方的质检关。</p></div>
+<div class="news-card"><p class="card-body"><strong>提醒一句：</strong> 今天工信部还有汽车产业国际合作圆桌会、中小企业工作座谈会等动态，但都是会议消息，没有具体政策条款，不纳入版块。稀土处罚裁量基准表虽然和机加工不直接相关，但涉及稀土原材料供应链的合规，用稀土磁材的厂可以留意。</p></div>
+<div class="news-card"><p class="card-body">2026年12月24日</p></div>
+    <div class="cta-box">
+        <p>🏭 您的工厂每年隐性浪费可能高达百万？免费体检 3 分钟出报告</p>
+        <a class="btn" href="https://sptechsz.com/reports/report_query.html">👉 免费工厂体检</a>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">← 返回列表</a>
+        <a href="2026-12-23.html">下期 →</a>
+    </div>
+    <div class="footer">
+        <p>思派工业技术（深圳）有限公司</p>
+        <p>📱 关注公众号「思派工业——精益智能工厂领航员」</p>
+    </div>
+</div>
+</body>
+</html>
